@@ -24,12 +24,12 @@
     "validate": "concurrently --kill-others-on-fail -n format,lint,build,typecheck -c green,yellow,blue,magenta \"npm run format:check\" \"npm run lint:fix\" \"npm run build\" \"npm run typecheck\""
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.13.12",
+    "@cloudflare/vite-plugin": "^1.72.3",
     "@cloudflare/workers-types": "^4.20251011.0",
     "@epic-web/config": "^1.21.3",
     "@eslint/js": "^9.37.0",
     "@mcpjam/inspector": "^1.0.4",
-    "@modelcontextprotocol/inspector": "^0.17.0",
+    "@modelcontextprotocol/inspector": "^2.20.0",
     "@types/node": "^24.7.2",
     "concurrently": "^9.2.1",
     "eslint": "^9.37.0",
@@ -38,7 +38,7 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.1",
     "vite": "^7.1.9",
-    "wrangler": "^4.42.2"
+    "wrangler": "^4.175.0"
   },
   "prettier": "@epic-web/config/prettier",
   "dependencies": {
@@ -49,7 +49,7 @@
     "@remix-run/events": "^0.0.0-experimental-remix-jam.5",
     "@remix-run/fetch-router": "^0.6.0",
     "agents": "^0.2.13",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "overrides": {
     "@ai-sdk/provider-utils@3.0.48": {
