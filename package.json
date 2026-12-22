@@ -4,14 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n widgets,worker -c cyan,magenta \"npm run dev:widgets -- --watch\" \"npm run dev:worker\"",
-    "dev:widgets": "vite build --watch --config vite.config.widgets.ts",
-    "dev:worker": "wrangler dev --local",
+    "dev": "node init && concurrently -n widgets,worker -c cyan,magenta \"npm run dev:widgets -- --watch\" \"npm run dev:worker\"",
+    "dev:widgets": "node init && vite build --watch --config vite.config.widgets.ts",
+    "dev:worker": "node init && wrangler dev --local",
     "deploy": "npm run build && wrangler deploy",
-    "build": "concurrently -n widgets,worker -c cyan,magenta \"npm run build:widgets\" \"npm run build:worker\"",
-    "build:widgets": "vite build --config vite.config.widgets.ts",
+    "build": "node init && concurrently -n widgets,worker -c cyan,magenta \"npm run build:widgets\" \"npm run build:worker\"",
+    "build:widgets": "node init && vite build --config vite.config.widgets.ts",
     "prebuild:worker": "node -e \"require('fs').writeFileSync('worker/build-timestamp.ts', 'export const BUILD_TIMESTAMP = \\'' + Date.now() + '\\'')\"",
-    "build:worker": "wrangler build",
+    "build:worker": "node init && wrangler build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -24,7 +24,7 @@
     "validate": "concurrently --kill-others-on-fail -n format,lint,build,typecheck -c green,yellow,blue,magenta \"npm run format:check\" \"npm run lint:fix\" \"npm run build\" \"npm run typecheck\""
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.13.12",
+    "@cloudflare/vite-plugin": "^1.72.3",
     "@cloudflare/workers-types": "^4.20251011.0",
     "@epic-web/config": "^1.21.3",
     "@eslint/js": "^9.37.0",
@@ -38,7 +38,7 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.1",
     "vite": "^7.1.9",
-    "wrangler": "^4.42.2"
+    "wrangler": "^4.175.0"
   },
   "prettier": "@epic-web/config/prettier",
   "dependencies": {
