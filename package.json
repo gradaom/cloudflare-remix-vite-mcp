@@ -49,7 +49,7 @@
     "@remix-run/events": "^0.0.0-experimental-remix-jam.5",
     "@remix-run/fetch-router": "^0.6.0",
     "agents": "^0.2.13",
-    "zod": "^3.25.76"
+    "zod": "^4.6.6"
   },
   "overrides": {
     "@ai-sdk/provider-utils@3.0.48": {
